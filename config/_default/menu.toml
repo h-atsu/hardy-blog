@@ -1,0 +1,26 @@
+[[social]]
+    identifier = "github"
+    name       = "GitHub"
+    url        = "https://github.com/h-atsu"
+
+    [social.params]
+        icon   = "brand-github"
+        newTab = true
+
+[[social]]
+    identifier = "x"
+    name       = "X"
+    url        = "https://x.com/H_A_ust"
+
+    [social.params]
+        icon   = "brand-twitter"
+        newTab = true
+
+[[social]]
+    identifier = "zenn"
+    name       = "Zenn"
+    url        = "https://zenn.dev/h_atsu"
+
+    [social.params]
+        icon   = "brand-zenn"
+        newTab = true

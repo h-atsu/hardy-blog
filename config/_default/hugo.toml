@@ -1,0 +1,18 @@
+baseURL                = "https://hardy-8.com/"
+locale                 = "ja-jp"
+title                  = "だーはーのメモ"
+theme                  = "hugo-theme-stack"
+defaultContentLanguage = "ja"
+hasCJKLanguage         = true
+timeZone               = "Asia/Tokyo"
+enableRobotsTXT        = true
+
+[services.googleAnalytics]
+    id = "G-NP8CRV5BX8"
+
+[pagination]
+    pagerSize = 3
+
+[permalinks]
+    post = "/p/:slug/"
+    page = "/:slug/"

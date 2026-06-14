@@ -1,0 +1,5 @@
+[ja]
+    locale = "ja-JP"
+    label  = "日本語"
+    title  = "だーはーのメモ"
+    weight = 1

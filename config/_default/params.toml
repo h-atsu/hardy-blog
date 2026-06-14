@@ -1,0 +1,33 @@
+mainSections   = ["post"]
+rssFullContent = true
+favicon        = "img/avatar.png"
+description    = "技術、数理最適化、日々の学びを記録するブログです。"
+
+[footer]
+    since = 2026
+
+[sidebar]
+    compact  = false
+    subtitle = ""
+    avatar   = "img/avatar.png"
+
+[article]
+    [article.license]
+        enabled = false
+        default = "Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
+
+[comments]
+    enabled = false
+
+[opengraph.twitter]
+    site = "H_A_ust"
+    card = "summary_large_image"
+
+[widgets]
+    homepage = [
+        { type = "search" },
+        { type = "archives", params = { limit = 5 } },
+        { type = "categories", params = { limit = 10 } },
+        { type = "tag-cloud", params = { limit = 10 } },
+    ]
+    page = [{ type = "toc" }]

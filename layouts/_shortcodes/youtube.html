@@ -1,0 +1,100 @@
+{{- $pc := .Page.Site.Config.Privacy.YouTube -}}
+{{- if not $pc.Disable -}}
+    {{- $host := cond $pc.PrivacyEnhanced "www.youtube-nocookie.com" "www.youtube.com" -}}
+    {{- $id := .Get "id" | default (.Get 0) -}}
+    {{- $loading := .Get "loading" | default "lazy" -}}
+    {{- $title := .Get "title" | default "YouTube video" -}}
+    {{- $start := .Get "start" | default 0 -}}
+    {{- $loopEnabled := false -}}
+    {{- $playerID := printf "youtube-player-%d" .Ordinal -}}
+    {{- $query := slice -}}
+
+    {{- with .Get "autoplay" -}}
+        {{- if eq . "true" -}}
+            {{- $query = $query | append "autoplay=1" -}}
+        {{- end -}}
+    {{- end -}}
+    {{- with .Get "start" -}}
+        {{- $query = $query | append (printf "start=%v" $start) -}}
+    {{- end -}}
+    {{- with .Get "end" -}}
+        {{- $query = $query | append (printf "end=%v" .) -}}
+    {{- end -}}
+    {{- with .Get "loop" -}}
+        {{- $loop := printf "%v" . -}}
+        {{- if or (eq $loop "true") (eq $loop "1") -}}
+            {{- $loopEnabled = true -}}
+            {{- $query = $query | append "enablejsapi=1" -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $src := printf "https://%s/embed/%s" $host $id -}}
+    {{- with delimit $query "&" -}}
+        {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+
+    <div class="video-wrapper">
+        <iframe
+            id="{{ $playerID }}"
+            loading="{{ $loading }}"
+            src="{{ $src | safeURL }}"
+            {{- if $loopEnabled }} data-loop-start="{{ $start }}"{{ end }}
+            allowfullscreen
+            title="{{ $title }}">
+        </iframe>
+        {{- if $loopEnabled }}
+            <script>
+                (() => {
+                    const playerElement = document.currentScript.previousElementSibling;
+                    const playerConfig = {
+                        id: playerElement.id,
+                        start: Number(playerElement.dataset.loopStart)
+                    };
+
+                    window.youtubeLoopQueue = window.youtubeLoopQueue || [];
+                    window.youtubeLoopQueue.push(playerConfig);
+
+                    window.initializeYouTubeLoopPlayers = window.initializeYouTubeLoopPlayers || (() => {
+                        if (!window.YT || !window.YT.Player) return;
+
+                        let config;
+                        while ((config = window.youtubeLoopQueue.shift())) {
+                            const currentConfig = config;
+                            new window.YT.Player(currentConfig.id, {
+                                events: {
+                                    onStateChange: (event) => {
+                                        if (event.data === window.YT.PlayerState.ENDED) {
+                                            event.target.seekTo(currentConfig.start, true);
+                                            event.target.playVideo();
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    });
+
+                    if (window.YT && window.YT.Player) {
+                        window.initializeYouTubeLoopPlayers();
+                        return;
+                    }
+
+                    if (!window.youtubeLoopApiCallbackInstalled) {
+                        const previousReadyCallback = window.onYouTubeIframeAPIReady;
+                        window.onYouTubeIframeAPIReady = () => {
+                            if (typeof previousReadyCallback === "function") {
+                                previousReadyCallback();
+                            }
+                            window.initializeYouTubeLoopPlayers();
+                        };
+                        window.youtubeLoopApiCallbackInstalled = true;
+                    }
+
+                    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+                        const apiScript = document.createElement("script");
+                        apiScript.src = "https://www.youtube.com/iframe_api";
+                        document.head.appendChild(apiScript);
+                    }
+                })();
+            </script>
+        {{- end }}
+    </div>
+{{- end -}}
