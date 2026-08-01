@@ -12,6 +12,8 @@ description    = "技術、数理最適化、日々の学びを記録するブ�
     avatar   = "img/avatar.png"
 
 [article]
+    readingTime = false
+
     [article.license]
         enabled = false
         default = "Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
