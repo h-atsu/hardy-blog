@@ -1,2 +1,17 @@
 [tools]
 hugo-extended = "latest"
+
+[tasks.new-post]
+description = "ページバンドル形式で新しい下書き記事を作成する"
+usage = 'arg "<slug>" help="記事URLに使用するslug（英小文字・数字・ハイフン）"'
+run = '''
+slug="${usage_slug?}"
+case "$slug" in
+  -* | *- | *[!a-z0-9-]* | *--* | "")
+    echo "Error: <slug> must contain only lowercase letters, numbers, and single hyphens." >&2
+    exit 2
+    ;;
+esac
+
+hugo new content "post/${slug}/index.md"
+'''

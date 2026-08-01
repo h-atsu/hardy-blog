@@ -62,8 +62,10 @@ mise exec -- hugo server -D --bind 0.0.0.0
 このリポジトリでは、記事本文と画像を一緒に管理しやすい「ページバンドル」形式を使用します。
 
 ```sh
-mise exec -- hugo new content/post/my-first-post/index.md
+mise run new-post my-first-post
 ```
+
+引数には、英小文字・数字・ハイフンで構成した記事の slug を指定します。
 
 作成されるファイルの例です。
 
@@ -111,6 +113,7 @@ mise exec -- hugo --cleanDestinationDir --minify
 | --- | --- |
 | `archetypes/` | `hugo new content` で使われる新規コンテンツのひな形 |
 | `assets/` | Hugo Pipes で処理する SCSS、JavaScript、画像などの素材 |
+| `config/_default/` | サイト全体、言語、メニュー、テーマなどの設定ファイル |
 | `content/` | 記事や固定ページなど、サイトの本文 |
 | `content/post/` | ブログ記事。原則として記事ごとのディレクトリに `index.md` と画像を配置 |
 | `data/` | テンプレートから参照する JSON、YAML、TOML などの構造化データ |
@@ -120,7 +123,8 @@ mise exec -- hugo --cleanDestinationDir --minify
 | `themes/hugo-theme-stack/` | Stack テーマ本体。Git サブモジュールとして管理 |
 | `public/` | Hugo のビルド出力。自動生成され、Git 管理対象外 |
 | `resources/_gen/` | Hugo が生成した処理済みアセットのキャッシュ。Git 管理対象外 |
-| `hugo.toml` | サイト全体の設定（URL、タイトル、テーマ、言語など） |
+| `config/_default/hugo.toml` | サイト全体の基本設定（URL、タイトル、テーマ、言語など） |
+| `config/_default/params.toml` | Stack テーマ固有の設定（サイドバー、記事表示、ウィジェットなど） |
 | `mise.toml` | 開発に使用する Hugo Extended のツール定義 |
 | `.gitmodules` | テーマの Git サブモジュール設定 |
 
@@ -132,7 +136,7 @@ mise exec -- hugo --cleanDestinationDir --minify
 | --- | --- |
 | Hugo をインストール | `mise install` |
 | 下書き込みでローカル起動 | `mise exec -- hugo server -D` |
-| 新しい記事を作成 | `mise exec -- hugo new content/post/<slug>/index.md` |
+| 新しい記事を作成 | `mise run new-post <slug>` |
 | 本番用にビルド | `mise exec -- hugo --minify` |
 | 設定を一覧表示 | `mise exec -- hugo config` |
 | テーマを取得・復元 | `git submodule update --init --recursive` |
@@ -142,9 +146,11 @@ mise exec -- hugo --cleanDestinationDir --minify
 
 ## 設定を変更する場所
 
-サイトの基本設定は [`hugo.toml`](hugo.toml) にあります。現在の `baseURL` とタイトルは Hugo の初期値なので、公開前に実際の値へ変更してください。
+サイトの基本設定は [`config/_default/hugo.toml`](config/_default/hugo.toml) にあります。URL、タイトル、言語、タイムゾーン、パーマリンクなどを変更できます。
 
-テーマ固有の設定項目は、テーマ内の [`config/_default/params.toml`](themes/hugo-theme-stack/config/_default/params.toml) を参考にしながら、プロジェクト側の設定へ追加します。
+テーマ固有の設定はプロジェクト側の [`config/_default/params.toml`](config/_default/params.toml) にあります。利用できる設定項目は、テーマ内の [`config/_default/params.toml`](themes/hugo-theme-stack/config/_default/params.toml) も参考にしてください。
+
+読了時間はサイト全体では非表示にし、`content/post/_index.md` の cascade 設定によってブログ記事だけ表示しています。表示範囲を変える場合は、プロジェクト側の `params.toml` にある `article.readingTime` と、[`content/post/_index.md`](content/post/_index.md) の `cascade.readingTime` を調整してください。
 
 ## トラブルシューティング
 
