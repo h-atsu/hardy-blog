@@ -21,6 +21,7 @@ menu:
 
 
 ## 発表
+- 2026年11月　白金鉱業 Meetup Vol.26「困難は分割せよ！ ～大規模問題のためのラグランジュ分解入門～」（[発表資料](https://speakerdeck.com/brainpadpr/divide-and-conquer)、[開催概要](https://brainpad-meetup.connpass.com/event/405702/)）
 - 2025年7月　日本オペレーションズ・リサーチ学会 サプライチェーン戦略研究部会「現実問題における生産スケジューリングとHexaly評価」共同講演（[開催記録](https://orsj.org/scsr/conference/fy2025#第65回研究部会)）
 - 2025年3月　日本オペレーションズ・リサーチ学会 2025年春季研究発表会「生産計画webアプリケーション開発の紹介」（[プログラム](https://orsj.org/nc2025s/wp-content/uploads/sites/24/2025/02/or2025s_program_detail_v2.pdf)）
 - 2025年3月　日本オペレーションズ・リサーチ学会 第91回シンポジウム「数理最適化コミュニティ」パネルセッション（[開催概要](https://orsj.org/nc2025s/symposium/)）
@@ -46,6 +47,9 @@ menu:
 - [Casual Optimization](https://casual-opt.org)運営
 
 ## Slides
+- 白金鉱業 Meetup Vol.26 登壇資料
+<iframe class="speakerdeck-iframe" frameborder="0" src="https://speakerdeck.com/player/bc63e8c5eaa64c8894f2fc6382259a40" title="困難は分割せよ！ ～大規模問題のためのラグランジュ分解入門～" allowfullscreen="true" allow="web-share" style="border: 0px; background: padding-box padding-box rgba(0, 0, 0, 0.1); margin: 0px; padding: 0px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 40px; width: 100%; height: auto; aspect-ratio: 560 / 315;" data-ratio="1.7777777777777777"></iframe>
+
 - 新卒研修講義資料
 <iframe class="speakerdeck-iframe" frameborder="0" src="https://speakerdeck.com/player/04e15b2f0cbc4cde91e7cac058c93c57" title="【新卒研修資料】数理最適化 / Mathematical Optimization" allowfullscreen="true" allow="web-share" style="border: 0px; background: padding-box padding-box rgba(0, 0, 0, 0.1); margin: 0px; padding: 0px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 40px; width: 100%; height: auto; aspect-ratio: 560 / 315;" data-ratio="1.7777777777777777"></iframe>
 
